@@ -888,8 +888,30 @@ XK, because the package I use to turn country codes into names has no name for i
 that its sentence says "a photo taken in XK", which CLIP can't make sense of. I haven't tested that
 yet. The run took 23.373 seconds.
 
-**Next real step:** give Kosovo its proper name in the sentences and see whether its score recovers
-and whether anything else changes.
+**Giving Kosovo its name:** the last step showed Kosovo dropping from 36% to 18% when the sentences
+were blended in. clip_name_fix_best.py checks which country codes have no name in the package I use,
+and the answer was just one, XK, which means Kosovo's sentence was "a photo taken in XK". It swaps
+in the name Kosovo for that one code, leaves every other sentence alone, and scores the test photos
+again.
+
+| Check | Result |
+|---|---|
+| Codes with no name in the package | XK only |
+| Test top 1 with the old sentences | 43.5% |
+| Test top 1 with the fixed sentences | 43.5% |
+| Countries whose score changed | 4 |
+| Kosovo, before and after | 18% and 38%, +20 photos |
+
+So the guess was right: with a real name in its sentence, Kosovo went from 18% to 38%, which is also
+above the 36% it got without any sentences. The overall score did not move at one decimal place. 20
+photos out of 21,100 is under 0.1 points, and 4 countries changed in total, but the output only
+shows Kosovo's change, so I can't say how the other three moved. My reading is that Kosovo now takes
+some photos that were going to other countries, but I haven't checked that. Kosovo was the only code
+with no name at all, though a few other names still read oddly as a sentence, like Virgin Islands,
+British. The run took 23.542 seconds.
+
+**Next real step:** count the exact number of test photos the best setup gets right before and after
+the name fix, because a rounded percentage can hide a change this small.
 
 ## Try it on your own photo
 
