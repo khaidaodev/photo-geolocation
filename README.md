@@ -910,8 +910,32 @@ some photos that were going to other countries, but I haven't checked that. Koso
 with no name at all, though a few other names still read oddly as a sentence, like Virgin Islands,
 British. The run took 23.542 seconds.
 
-**Next real step:** count the exact number of test photos the best setup gets right before and after
-the name fix, because a rounded percentage can hide a change this small.
+**Counting the name fix exactly:** clip_name_fix_totals_best.py counts the test photos, out of
+21,100, that have the real country inside the top 1, 3 and 5 guesses, with the old sentences and
+with Kosovo's fixed name, and lists the countries whose top 1 result changed.
+
+| Real country inside the top | Photos before | Photos after | Change |
+|---|---|---|---|
+| 1 | 9,173 | 9,189 | +16 |
+| 3 | 13,058 | 13,062 | +4 |
+| 5 | 14,644 | 14,644 | +0 |
+
+| Country whose top 1 changed | Photos right before | Photos right after | Change |
+|---|---|---|---|
+| Kosovo | 18 | 38 | +20 |
+| Bosnia and Herzegovina | 42 | 41 | -1 |
+| Lithuania | 31 | 30 | -1 |
+| North Macedonia | 33 | 31 | -2 |
+
+So the fix added 16 photos at top 1, about 0.08 points, which is why the rounded score stayed at
+43.5%. Kosovo gained 20 and the other three countries lost 4 between them, and 20 minus 4 is the 16.
+That answers the open question from the last step about the other three countries. I only applied
+the fix in this one script, so every other score in this README still uses the old sentence for
+Kosovo. One run, with 100 photos a country, so I'd treat the small changes as noise and only
+Kosovo's +20 as a real effect. The run took 24.050 seconds.
+
+**Next real step:** try plainer names for the few country names that still read oddly as a sentence,
+like Virgin Islands, British, and see whether those scores move.
 
 ## Try it on your own photo
 
