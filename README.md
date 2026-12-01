@@ -934,8 +934,33 @@ the fix in this one script, so every other score in this README still uses the o
 Kosovo. One run, with 100 photos a country, so I'd treat the small changes as noise and only
 Kosovo's +20 as a real effect. The run took 24.050 seconds.
 
-**Next real step:** try plainer names for the few country names that still read oddly as a sentence,
-like Virgin Islands, British, and see whether those scores move.
+**Country names that read oddly:** odd_names_best.py lists the country names with a comma or bracket
+in them, which is how the name register writes them, and shows how each of those countries does on
+the valid photos with the best setup. It only lists them and changes nothing.
+
+10 of the 211 names have a comma or bracket. The whole valid split scored 44.5% with the old
+sentences, and each country has 50 valid photos.
+
+| Code | Name in the sentence | Valid photos right, out of 50 |
+|---|---|---|
+| BQ | Bonaire, Sint Eustatius and Saba | 17 |
+| CD | Congo, The Democratic Republic of the | 19 |
+| FK | Falkland Islands (Malvinas) | 33 |
+| MF | Saint Martin (French part) | 15 |
+| PS | Palestine, State of | 28 |
+| SH | Saint Helena, Ascension and Tristan da Cunha | 25 |
+| SX | Sint Maarten (Dutch part) | 18 |
+| VA | Holy See (Vatican City State) | 32 |
+| VG | Virgin Islands, British | 18 |
+| VI | Virgin Islands, U.S. | 13 |
+
+Several of these are low, with Virgin Islands, U.S. at 13 of 50, but small island territories look
+alike and were probably hard anyway, so a low score here does not show that the name is the cause.
+The next step tests that directly. I used the valid photos so the test photos stay unseen until the
+names are chosen. The run took 19.621 seconds.
+
+**Next real step:** give those 10 countries plainer names, picked before looking at any results, and
+score the old and new sentences on the valid photos.
 
 ## Try it on your own photo
 
