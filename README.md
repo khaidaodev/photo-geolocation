@@ -959,8 +959,40 @@ alike and were probably hard anyway, so a low score here does not show that the 
 The next step tests that directly. I used the valid photos so the test photos stay unseen until the
 names are chosen. The run took 19.621 seconds.
 
-**Next real step:** give those 10 countries plainer names, picked before looking at any results, and
-score the old and new sentences on the valid photos.
+**Plainer names, scored on the valid photos:** clip_plain_names_best.py gives those 10 countries
+plainer names, for example Vatican City instead of Holy See (Vatican City State). I wrote the names
+before running anything and did not adjust them afterwards. Both versions keep the Kosovo fix, so
+only these 10 names differ, and the classifier is not retrained.
+
+| Real country inside the top | Valid photos before | Valid photos after | Change |
+|---|---|---|---|
+| 1 | 4,696 | 4,695 | -1 |
+| 3 | 6,554 | 6,562 | +8 |
+| 5 | 7,328 | 7,323 | -5 |
+
+| Renamed country | Plain name | Photos right before | Photos right after | Change |
+|---|---|---|---|---|
+| FK | the Falkland Islands | 33 | 35 | +2 |
+| MF | Saint Martin | 15 | 17 | +2 |
+| BQ | Bonaire | 17 | 17 | +0 |
+| CD | the Democratic Republic of the Congo | 19 | 19 | +0 |
+| PS | Palestine | 28 | 28 | +0 |
+| SX | Sint Maarten | 18 | 18 | +0 |
+| VG | the British Virgin Islands | 18 | 18 | +0 |
+| SH | Saint Helena | 25 | 24 | -1 |
+| VI | the US Virgin Islands | 13 | 12 | -1 |
+| VA | Vatican City | 32 | 29 | -3 |
+
+This is a null result. The plainer names did not help: top 1 moved by -1 photo out of 10,550, top 3
+by +8 and top 5 by -5, which is a few photos either way. Among the 10 renamed countries two gained 2
+each, five did not move, and three lost a total of 5, with Vatican City the biggest loss at 3. The
+10 renamed countries add up to -1 at top 1, the same as the overall change, and 6 other countries
+also changed result, so I think those are photos moving between a renamed country and its
+neighbours, but I have not checked that. One run, with 50 photos a country, so none of these changes
+is large enough to trust. The run took 23.035 seconds.
+
+**Next real step:** score the same 10 plain names once on the test photos, without changing any of
+them, to see whether the valid result holds.
 
 ## Try it on your own photo
 
