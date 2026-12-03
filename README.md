@@ -991,8 +991,37 @@ also changed result, so I think those are photos moving between a renamed countr
 neighbours, but I have not checked that. One run, with 50 photos a country, so none of these changes
 is large enough to trust. The run took 23.035 seconds.
 
-**Next real step:** score the same 10 plain names once on the test photos, without changing any of
-them, to see whether the valid result holds.
+**Plainer names, scored on the test photos:** clip_plain_names_test_best.py scores the same old and
+plain sentences once on the test photos. None of the 10 names changed after I saw the valid result,
+and the Kosovo fix and the trained classifier are the same as before.
+
+| Real country inside the top | Test photos before | Test photos after | Change |
+|---|---|---|---|
+| 1 | 9,189 | 9,188 | -1 |
+| 3 | 13,062 | 13,053 | -9 |
+| 5 | 14,644 | 14,651 | +7 |
+
+| Renamed country | Plain name | Photos right before | Photos right after | Change |
+|---|---|---|---|---|
+| FK | the Falkland Islands | 64 | 70 | +6 |
+| SH | Saint Helena | 52 | 55 | +3 |
+| VG | the British Virgin Islands | 26 | 29 | +3 |
+| CD | the Democratic Republic of the Congo | 30 | 31 | +1 |
+| PS | Palestine | 40 | 40 | +0 |
+| SX | Sint Maarten | 36 | 36 | +0 |
+| VI | the US Virgin Islands | 36 | 36 | +0 |
+| MF | Saint Martin | 35 | 33 | -2 |
+| VA | Vatican City | 62 | 60 | -2 |
+| BQ | Bonaire | 44 | 40 | -4 |
+
+Another null result. Top 1 moved by -1 photo out of 21,100, top 3 by -9 and top 5 by +7. The 10
+renamed countries add up to +5 at top 1 and the 13 other countries that changed result add up to -6,
+which gives the overall -1. The valid and test results do not agree country by country: Saint Martin
+was +2 on valid and -2 on test, and Bonaire was 0 on valid and -4 on test, so I read these as noise.
+The plainer names did not make the best setup better. The run took 22.315 seconds.
+
+**Next real step:** check the sentence weight again on the valid photos with the final sentences,
+since 0.2 was picked back when Kosovo was missing and the names were odd.
 
 ## Try it on your own photo
 
