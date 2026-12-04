@@ -1020,8 +1020,32 @@ which gives the overall -1. The valid and test results do not agree country by c
 was +2 on valid and -2 on test, and Bonaire was 0 on valid and -4 on test, so I read these as noise.
 The plainer names did not make the best setup better. The run took 22.315 seconds.
 
-**Next real step:** check the sentence weight again on the valid photos with the final sentences,
-since 0.2 was picked back when Kosovo was missing and the names were odd.
+**Sentence weight checked again:** clip_weight_plain_names_best.py tries every weight from 0.0 to
+1.0 in steps of 0.1 on the valid photos, with the Kosovo fix, once with the old names and once with
+the 10 plain names, and counts the valid photos, out of 10,550, that are right at top 1. The test
+photos are not used.
+
+| Weight on the sentences | Old names | Plain names |
+|---|---|---|
+| 0.0 | 4,564 | 4,564 |
+| 0.1 | 4,639 | 4,637 |
+| 0.2 | 4,696 | 4,695 |
+| 0.3 | 4,691 | 4,699 |
+| 0.4 | 4,610 | 4,624 |
+| 0.5 | 4,475 | 4,484 |
+| 0.6 | 4,266 | 4,266 |
+| 0.7 | 4,027 | 4,012 |
+| 0.8 | 3,725 | 3,708 |
+| 0.9 | 3,438 | 3,404 |
+| 1.0 | 3,153 | 3,119 |
+
+With the old names the best weight is still 0.2. With the plain names it moves to 0.3, at 4,699
+photos right. That is 3 photos more than the old names at 0.2, out of 10,550, and 4 more than the
+plain names at 0.2, so the weight is not sensitive here: 0.2 and 0.3 are close either way and I am
+keeping 0.2. The run took 23.297 seconds.
+
+**Next real step:** score the plain names at weight 0.3 once on the test photos next to the current
+best setup, to see the final numbers side by side.
 
 ## Try it on your own photo
 
