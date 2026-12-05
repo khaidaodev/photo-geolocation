@@ -1044,8 +1044,25 @@ photos right. That is 3 photos more than the old names at 0.2, out of 10,550, an
 plain names at 0.2, so the weight is not sensitive here: 0.2 and 0.3 are close either way and I am
 keeping 0.2. The run took 23.297 seconds.
 
-**Next real step:** score the plain names at weight 0.3 once on the test photos next to the current
-best setup, to see the final numbers side by side.
+**Final sentences, side by side on the test photos:** clip_final_sentences_best.py scores two setups
+once on the 21,100 test photos. One is the current best, the old names with the Kosovo fix and a
+weight of 0.2. The other is what the valid photos liked best, the 10 plain names with a weight of
+0.3. Nothing in the saved setup changed.
+
+| Setup | Top 1 | Top 3 | Top 5 |
+|---|---|---|---|
+| Old names, weight 0.2 | 9,189 (43.5%) | 13,062 (61.9%) | 14,644 (69.4%) |
+| Plain names, weight 0.3 | 9,175 (43.5%) | 13,123 (62.2%) | 14,715 (69.7%) |
+
+The plain setup is 14 photos lower at top 1 and 61 and 71 photos higher at top 3 and top 5, so the
+43.5% top 1 score stays the same and top 3 and top 5 go up by about 0.3 points. Two things changed
+at once, the names and the weight, so I cannot say which one caused the top 3 and top 5 gain, and
+the weight was picked on the valid photos by top 1 only. This is one run with 100 photos a country,
+so I am keeping the saved setup as it is and treating the difference as small. The run took 22.562
+seconds.
+
+**Next real step:** score the old names at weight 0.3 on the test photos, to see whether the top 3
+and top 5 gain comes from the weight alone.
 
 ## Try it on your own photo
 
