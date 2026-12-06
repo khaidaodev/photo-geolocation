@@ -1061,8 +1061,30 @@ the weight was picked on the valid photos by top 1 only. This is one run with 10
 so I am keeping the saved setup as it is and treating the difference as small. The run took 22.562
 seconds.
 
-**Next real step:** score the old names at weight 0.3 on the test photos, to see whether the top 3
-and top 5 gain comes from the weight alone.
+**Names and weight separated:** clip_names_and_weight_test_best.py scores all four combinations of
+old or plain names with a weight of 0.2 or 0.3, once on the 21,100 test photos, so the names and the
+weight can be told apart. Nothing is tuned and the saved setup is unchanged.
+
+| Setup | Top 1 | Top 3 | Top 5 |
+|---|---|---|---|
+| Old names, weight 0.2 | 9,189 (43.5%) | 13,062 (61.9%) | 14,644 (69.4%) |
+| Old names, weight 0.3 | 9,173 (43.5%) | 13,130 (62.2%) | 14,724 (69.8%) |
+| Plain names, weight 0.2 | 9,188 (43.5%) | 13,053 (61.9%) | 14,651 (69.4%) |
+| Plain names, weight 0.3 | 9,175 (43.5%) | 13,123 (62.2%) | 14,715 (69.7%) |
+
+The weight is what moves the scores, not the names. Going from 0.2 to 0.3 with the old names changes
+top 1 by -16 photos, top 3 by +68 and top 5 by +80, and with the plain names it changes them by -13,
++70 and +64. At a fixed weight the plain names against the old names are -1, -9 and +7 at 0.2 and
++2, -7 and -9 at 0.3, which is a few photos in either direction. So the top 3 and top 5 gain from
+the last step came from the weight and not from the plain names. The first, third and fourth rows
+match the earlier steps exactly. The run took 24.575 seconds.
+
+A higher weight trades about 13 to 16 top 1 photos for about 65 to 80 at top 3 and top 5, out of
+21,100. The 0.2 was picked on the valid photos by top 1 only, so which weight is better depends on
+which score matters. I have not changed the saved setup.
+
+**Next real step:** decide whether the saved setup should favour top 1 or the top 3 and top 5 scores
+before changing the weight, and write that choice down first.
 
 ## Try it on your own photo
 
