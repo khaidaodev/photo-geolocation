@@ -1083,8 +1083,28 @@ A higher weight trades about 13 to 16 top 1 photos for about 65 to 80 at top 3 a
 21,100. The 0.2 was picked on the valid photos by top 1 only, so which weight is better depends on
 which score matters. I have not changed the saved setup.
 
-**Next real step:** decide whether the saved setup should favour top 1 or the top 3 and top 5 scores
-before changing the weight, and write that choice down first.
+**Is the weight gap more than luck:** clip_weight_bootstrap_best.py resamples the 21,100 test photos
+with replacement 1000 times, picking the same photos for both weights each time, with the old names
+and the Kosovo fix, and reports the middle 95% of the gap between weight 0.3 and weight 0.2. Nothing
+is tuned and the saved setup is unchanged.
+
+| Real country inside the top | Photos, 0.3 minus 0.2 | Middle 95% of the gap, in points | Resamples where 0.3 is higher |
+|---|---|---|---|
+| 1 | -16 | -0.33 to +0.17 | 24.7% |
+| 3 | +68 | +0.11 to +0.54 | 99.7% |
+| 5 | +80 | +0.17 to +0.57 | 100.0% |
+
+At top 3 and top 5 the whole range is above zero, so the gain from the higher weight looks real for
+these test photos. At top 1 the range runs from -0.33 to +0.17, which includes zero, so I cannot say
+the higher weight is worse at top 1. The data does not show it either way. The photo differences
+match the last step exactly. The run took 22.950 seconds.
+
+Two limits. This only resamples the test photos, so it does not cover retraining the classifier. And
+the 0.2 was picked on the valid photos while I only looked at 0.3 on the test photos afterwards, so
+this is not a fair test of 0.3. I have not changed the saved setup.
+
+**Next real step:** score weights 0.2 and 0.3 at top 3 and top 5 on the valid photos, which have not
+been used to compare them at those cutoffs, before deciding whether to change the saved weight.
 
 ## Try it on your own photo
 
