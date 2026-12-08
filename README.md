@@ -1103,8 +1103,31 @@ Two limits. This only resamples the test photos, so it does not cover retraining
 the 0.2 was picked on the valid photos while I only looked at 0.3 on the test photos afterwards, so
 this is not a fair test of 0.3. I have not changed the saved setup.
 
-**Next real step:** score weights 0.2 and 0.3 at top 3 and top 5 on the valid photos, which have not
-been used to compare them at those cutoffs, before deciding whether to change the saved weight.
+**The weight gap on the valid photos:** clip_weight_valid_best.py scores weight 0.2 and weight 0.3
+on the 10,550 valid photos at top 1, top 3 and top 5, with the old names and the Kosovo fix, and
+puts the same resampling range on each gap. The test photos are not used, nothing is tuned and the
+saved setup is unchanged.
+
+| Real country inside the top | Valid photos at 0.2 | Valid photos at 0.3 | Photos, 0.3 minus 0.2 | Middle 95% of the gap, in points | Resamples where 0.3 is higher |
+|---|---|---|---|---|---|
+| 1 | 4,696 | 4,691 | -5 | -0.37 to +0.26 | 38.9% |
+| 3 | 6,554 | 6,558 | +4 | -0.27 to +0.34 | 57.3% |
+| 5 | 7,328 | 7,360 | +32 | +0.04 to +0.61 | 98.2% |
+
+The picture on the valid photos is mixed. At top 1 and top 3 the range includes zero, so there is no
+clear difference. At top 5 the range runs from +0.04 to +0.61, only just above zero. So the valid
+photos do not back up the test result at top 3, where 0.3 was 68 photos ahead and clearly above
+zero, and they back the top 5 gain only weakly. The top 1 figures match the weight check from
+before, and the top 3 and top 5 figures at 0.2 match the valid names check. The run took 22.388
+seconds.
+
+I am keeping the saved weight at 0.2. The case for 0.3 is a clear gain at top 3 and top 5 on the
+test photos, a weak gain at top 5 only on the valid photos, and a small top 1 cost that neither
+split can tell apart from zero.
+
+**Next real step:** decide whether the top 3 and top 5 scores should count for more than top 1 in
+this project, since that choice is what would make 0.3 worth switching to, and write the choice down
+before changing the weight.
 
 ## Try it on your own photo
 
