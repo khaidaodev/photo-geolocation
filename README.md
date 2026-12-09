@@ -43,6 +43,15 @@ points) or adding the sentences (1.2 points). Country211 was built by OpenAI to 
 CLIP weights I used were trained on web data, so I haven't ruled out some of the test photos being
 in their training data.
 
+**What the later checks found:** I did not change the saved setup after any of these checks. Giving
+Kosovo a name in the sentences (it was showing as XK) moved 16 test photos at top 1, from 9,173 to
+9,189, and the rounded score stayed at 43.5%. Giving 10 awkward country names plainer ones changed
+top 1 by -1 photo on both the valid and the test photos, so I kept the old names. Raising the
+sentence weight from 0.2 to 0.3 gained 68 photos at top 3 and 80 at top 5 on the test photos and
+lost 16 at top 1, but on the valid photos only the top 5 gain showed up, and only just (+32), so I
+kept 0.2. The Kosovo fix and the plain names are only used in those check scripts, not in the saved
+setup. Each one is written up in 'Results so far' with the exact counts and run times.
+
 Dataset is Country211, built by OpenAI to test CLIP: 63,300 geotagged Flickr photos, balanced across
 211 countries (150 train / 50 valid / 100 test each), about 11GB total. The ResNet work started on
 20 well known, visually distinct countries (see `STARTER_COUNTRIES` in `src/data_loading.py`) and
