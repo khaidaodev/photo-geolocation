@@ -1188,6 +1188,10 @@ strong guess, that's expected behaviour, not a bug.
 
 ## How to run this yourself
 
+The packages in `requirements.txt` are pinned to the exact versions I ran everything with, on Python
+3.14.7. `python3 src/check_requirements.py` compares them with what is installed on your machine and
+lists any that differ.
+
 ```bash
 pip3 install -r requirements.txt
 python3 src/data_loading.py
