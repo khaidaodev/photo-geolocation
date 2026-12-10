@@ -1192,6 +1192,12 @@ The packages in `requirements.txt` are pinned to the exact versions I ran everyt
 3.14.7. `python3 src/check_requirements.py` compares them with what is installed on your machine and
 lists any that differ.
 
+`python3 src/check_setup.py` checks that the packages import, whether torch can see a GPU, and that
+the photos and saved photo numbers are where the scripts look for them. It only reads, nothing is
+downloaded or changed. On my Mac all 6 packages imported, torch could see the Mac's GPU (MPS), but
+the scripts here all run on the CPU, each split had 211 country folders, and all 6 saved photo
+number files for the best setup were there. It took 14.932 seconds.
+
 ```bash
 pip3 install -r requirements.txt
 python3 src/data_loading.py
