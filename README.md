@@ -1254,6 +1254,11 @@ for each country, the nearest centroid, the training-size sampling and the joini
 picking. All of them use made-up numbers and fake models, so none of them needs the dataset or a
 downloaded model.
 
+The tests also run on GitHub on every push (`.github/workflows/tests.yml`), on Ubuntu with Python
+3.14, the CPU builds of torch 2.14.0 and torchvision 0.29.0, and the rest of the pinned versions
+from `requirements.txt`. `tests/test_workflow.py` checks that the workflow and `requirements.txt`
+pin the same torch and torchvision versions.
+
 `data/`, `models/` and `results/` are git-ignored, so the dataset, the saved classifiers and the
 saved photo numbers never go in the repo.
 
