@@ -1245,6 +1245,10 @@ hour 8 minutes. After the probes, `clip_joined_l14.py` took 41.2 seconds and
 
 ## Testing and git
 
+`docs/scripts.md` lists all 66 scripts in `src/` with one line each on what they do, grouped by what
+they're for. `tests/test_scripts_index.py` fails if a script is added or removed without the list
+being updated.
+
 `tests/` covers the bits that don't need the full dataset, country code lookups, folder scanning,
 both models' feature extraction, layer-freezing, augmentation, learning rate, best-epoch, early
 stopping, and checkpoint saving logic, the prediction script's ranking and model-loading logic, and
