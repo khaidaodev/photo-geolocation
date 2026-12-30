@@ -3,6 +3,17 @@
 Guesses which country a photo was taken in, just from what's in the picture. No GPS metadata,
 no filename hints, just pixels.
 
+**Contents**
+
+- [Why this problem](#why-this-problem)
+- [Where it's at right now](#where-its-at-right-now)
+- [Results so far](#results-so-far)
+- [Try it on your own photo](#try-it-on-your-own-photo)
+- [How to run this yourself](#how-to-run-this-yourself)
+- [Testing and git](#testing-and-git)
+- [Tools used](#tools-used)
+- [Where the data's from](#where-the-datas-from)
+
 ## Why this problem
 
 Basically what GeoGuessr is built on, road markings, plants, architecture, which side of the
